@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --bssi-ivory: #F6F4EF;
+    --bssi-white: #FFFFFF;
+    --bssi-forest: #26352F;
+    --bssi-forest-hover: #1D2924;
+    --bssi-charcoal: #343A37;
+    --bssi-bronze: #B68D66;
+    --bssi-stone: #E9E6DE;
+    --bssi-muted: #777B75;
+    --bssi-sage: #E9EEE8;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bssi-ivory);
+    color: var(--bssi-charcoal);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bssi-ivory);
+    color: var(--bssi-charcoal);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-weight: 400;
+  }
+}
+
+/* Custom utility classes for editorial polish */
+.font-serif-display {
+  font-family: 'DM Serif Display', Georgia, serif;
+}
+
+.font-sans-ui {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Subtle reveal animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Leaflet map overrides for BSSI editorial aesthetic */
+.leaflet-container {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #E9E6DE;
+}
+
+.bssi-leaflet-popup .leaflet-popup-content-wrapper {
+  background: #FFFFFF;
+  color: #343A37;
+  border-radius: 6px;
+  padding: 0;
+  box-shadow: 0 12px 32px rgba(38, 53, 47, 0.14);
+  border: 1px solid #E9E6DE;
+  overflow: hidden;
+}
+
+.bssi-leaflet-popup .leaflet-popup-content {
+  margin: 0;
+  width: 280px !important;
+}
+
+.bssi-leaflet-popup .leaflet-popup-tip {
+  background: #FFFFFF;
+  border: 1px solid #E9E6DE;
+}
+
+.bssi-leaflet-popup .leaflet-popup-close-button {
+  color: #FFFFFF !important;
+  background: rgba(38, 53, 47, 0.65) !important;
+  border-radius: 9999px;
+  width: 24px !important;
+  height: 24px !important;
+  line-height: 22px !important;
+  top: 8px !important;
+  right: 8px !important;
+  font-size: 16px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
